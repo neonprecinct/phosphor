@@ -6,6 +6,26 @@ It does not redraw skin art and it does not replace skin buttons with Material c
 
 The bundled art is described under [Default skin](#default-skin) and in the asset notes of `NOTICE.txt`. Phosphor is free, and its own source is GPL-3.0-or-later. See [License](#license).
 
+## Screenshots
+
+These are rendered by the layout engine's tests (`LayoutTest`) with the bundled skins, the same layout and skin code the app draws with. They are not captures from a phone.
+
+<p>
+  <img src="docs/previews/phosphor-portrait.png" alt="Phosphor default skin, portrait" width="260">
+  <img src="docs/previews/ember-portrait.png" alt="Ember skin, portrait" width="260">
+  <img src="docs/previews/xt-portrait.png" alt="XT-5160 skin, portrait" width="260">
+</p>
+
+<p>
+  <img src="docs/previews/phosphor-landscape.png" alt="Phosphor default skin, landscape" width="49%">
+  <img src="docs/previews/ember-landscape-menu.png" alt="Ember skin, landscape with menu" width="49%">
+</p>
+
+<p>
+  <img src="docs/previews/neon-bubblegum-main.png" alt="Neon Bubblegum skin, main window" width="49%">
+  <img src="docs/previews/phosphor-eq.png" alt="Phosphor default skin, ten-band equalizer" width="49%">
+</p>
+
 ## Features
 
 - Classic `.wsz` skins, drawn from each skin's own bitmaps, with original skins bundled and any skin you already own imported from storage.
