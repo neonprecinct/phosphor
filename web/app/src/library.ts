@@ -15,7 +15,7 @@ export class LibraryView {
   private tab: Tab = "skins";
   private songs: Song[] = [];
   skins: SkinCard[] = [];
-  active = "PHOSPHOR";
+  active = "AMPINATOR";
   onSkin: (card: SkinCard) => void = () => {};
   onSong: (song: Song) => void = () => {};
   onOpenFolder: () => void = () => {};

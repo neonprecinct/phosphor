@@ -28,10 +28,10 @@ object AndroidImages : ImageDecoder {
 }
 
 class SkinLibrary(private val context: Context) {
-    val fallback: LoadedSkin = loadAsset("skins/phosphor.wsz", "Phosphor")
+    val fallback: LoadedSkin = loadAsset("skins/phosphor.wsz", "Ampinator")
     private val catalog: List<Triple<String, String, String>> = listOf(
-        Triple(SkinIds.PHOSPHOR, "skins/phosphor.wsz", "Phosphor"),
-        Triple(SkinIds.PHOSPHOR_MINE, "skins/phosphor-mine.wsz", "Phosphor Mine"),
+        Triple(SkinIds.PHOSPHOR, "skins/phosphor.wsz", "Ampinator"),
+        Triple(SkinIds.PHOSPHOR_MINE, "skins/phosphor-mine.wsz", "Ampinator Mine"),
         Triple(SkinIds.NEON_BUBBLEGUM, "skins/neon-bubblegum.wsz", "Neon Bubblegum"),
         Triple(SkinIds.EMBER, "skins/ember.wsz", "Ember"),
         Triple(SkinIds.BRASS_BEDSIDE, "skins/brass-bedside-receiver.wsz", "Brass Bedside Receiver"),
@@ -39,7 +39,7 @@ class SkinLibrary(private val context: Context) {
         Triple(SkinIds.CYBERPUNK, "skins/cyberpunk-terminal.wsz", "Cyberpunk Terminal"),
         Triple(SkinIds.KITCHEN_TABLE, "skins/kitchen-table-radio.wsz", "Kitchen Table Radio"),
         Triple(SkinIds.MODULAR_SYNTH, "skins/modular-synth-rack.wsz", "Modular Synth Rack"),
-        Triple(SkinIds.NIGHT_BUS, "skins/phosphor-night-bus.wsz", "Phosphor Night Bus"),
+        Triple(SkinIds.NIGHT_BUS, "skins/phosphor-night-bus.wsz", "Ampinator Night Bus"),
         Triple(SkinIds.POCKET_CASSETTE, "skins/pocket-cassette-deck.wsz", "Pocket Cassette Deck"),
         Triple(SkinIds.SHORTWAVE, "skins/shortwave.wsz", "Shortwave"),
         Triple(SkinIds.SMOKED_GLASS, "skins/smoked-glass.wsz", "Smoked Glass"),

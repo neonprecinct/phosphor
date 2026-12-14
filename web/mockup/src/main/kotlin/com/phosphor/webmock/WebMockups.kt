@@ -60,7 +60,7 @@ private val BARS = intArrayOf(5, 8, 11, 14, 12, 9, 15, 16, 13, 10, 7, 12, 15, 11
 private enum class BigVis { BARS, STAND_IN }
 
 private val BUNDLED = listOf(
-    "phosphor.wsz" to "PHOSPHOR",
+    "phosphor.wsz" to "AMPINATOR",
     "brass-bedside-receiver.wsz" to "BRASS BEDSIDE RECEIVER",
     "candy-colored-pocket.wsz" to "CANDY COLORED POCKET",
     "cyberpunk-terminal.wsz" to "CYBERPUNK TERMINAL",
@@ -68,8 +68,8 @@ private val BUNDLED = listOf(
     "kitchen-table-radio.wsz" to "KITCHEN TABLE RADIO",
     "modular-synth-rack.wsz" to "MODULAR SYNTH RACK",
     "neon-bubblegum.wsz" to "NEON BUBBLEGUM",
-    "phosphor-mine.wsz" to "PHOSPHOR MINE",
-    "phosphor-night-bus.wsz" to "PHOSPHOR NIGHT BUS",
+    "phosphor-mine.wsz" to "AMPINATOR MINE",
+    "phosphor-night-bus.wsz" to "AMPINATOR NIGHT BUS",
     "pixel-pet-dreams.wsz" to "PIXEL PET DREAMS",
     "pocket-cassette-deck.wsz" to "POCKET CASSETTE DECK",
     "shortwave.wsz" to "SHORTWAVE",
@@ -81,8 +81,8 @@ private val BUNDLED = listOf(
 fun main() {
     val root = repoRoot()
     val skinsDir = File(root, "app/src/main/assets/skins")
-    val phosphor = loadSkin(skinsDir, "phosphor.wsz", "Phosphor")
-    val state = playerState("PHOSPHOR - NIGHT SIGNAL")
+    val phosphor = loadSkin(skinsDir, "phosphor.wsz", "Ampinator")
+    val state = playerState("AMPINATOR - NIGHT SIGNAL")
     val desktop = renderLayout(
         phosphor,
         state,
@@ -345,8 +345,8 @@ private fun desktopFrame(content: BufferedImage): BufferedImage =
     browserFrame(
         content = content,
         url = "phosphor.app",
-        tab = "Phosphor",
-        title = "Phosphor on the web — desktop browser",
+        tab = "Ampinator",
+        title = "Ampinator on the web — desktop browser",
         lines = listOf(
             "Real render: phosphor.wsz decoded by SkinLoader. Main, equalizer, and playlist are painted by FrameComposer and placed by LayoutEngine (landscape, scale 2). The small bars are VisualizerPixels. The right-hand frame is the skin's pledit tiles from pluginFrame.",
             "Composed: the browser chrome, the page background, this caption, and the stand-in wording in the right-hand pane. Those letters are still the skin bitmap font. That pane is where a MilkDrop preset would play. No preset was rendered.",
@@ -358,9 +358,9 @@ private fun libraryFrame(content: BufferedImage): BufferedImage =
         content = content,
         url = "phosphor.app/library",
         tab = "Library",
-        title = "Phosphor on the web — skin library",
+        title = "Ampinator on the web — skin library",
         lines = listOf(
-            "Real render: each card is that skin's main window, decoded from the bundled .wsz and painted by FrameComposer. The page's own words are Phosphor's bitmap font, recolored amber, off-white, or gray.",
+            "Real render: each card is that skin's main window, decoded from the bundled .wsz and painted by FrameComposer. The page's own words are Ampinator's bitmap font, recolored amber, off-white, or gray.",
             "Composed: the browser chrome, the charcoal page, the tabs, the drop target, the buttons, and this caption. The albums, artists, and folders tabs are not open in this picture.",
         ),
     )
@@ -374,7 +374,7 @@ private fun phoneFrame(content: BufferedImage): BufferedImage {
     val screenH = statusH + urlH + content.height + bottomH
     val caption = captionBlock(
         screenW + bezel * 2,
-        "Phosphor on the web — phone browser, portrait",
+        "Ampinator on the web — phone browser, portrait",
         listOf(
             "Real render: the same phosphor.wsz player, placed by LayoutEngine in portrait at integer scale 2. Main, equalizer, and playlist stack to the width.",
             "Composed: the phone bezel, the mobile browser chrome, and this caption.",

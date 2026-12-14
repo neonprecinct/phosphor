@@ -350,7 +350,7 @@ class WebPlayer {
     }
 
     fun displayTitle(): String {
-        val current = playlist.current() ?: return "Phosphor"
+        val current = playlist.current() ?: return "Ampinator"
         return if (current.artist.isBlank()) current.title else "${current.artist} — ${current.title}"
     }
 
@@ -427,7 +427,7 @@ class WebPlayer {
         }
         val item = playlist.current()
         val title = when {
-            item == null -> "PHOSPHOR - DROP AUDIO OR OPEN A FOLDER"
+            item == null -> "AMPINATOR - DROP AUDIO OR OPEN A FOLDER"
             item.artist.isBlank() -> item.title
             else -> "${item.artist} - ${item.title}"
         }

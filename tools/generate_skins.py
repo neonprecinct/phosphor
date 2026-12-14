@@ -3,8 +3,8 @@
 
 """Author original classic skins. No Nullsoft artwork.
 
-Phosphor Mine (green phosphor on charcoal) is the previous default, kept for
-people who already had it selected. The current Phosphor default is the rack
+Ampinator Mine (green phosphor on charcoal) is the previous default, kept for
+people who already had it selected. The current Ampinator default is the rack
 skin in phosphor.wsz. This script must not overwrite that file.
 Ember (amber on brown-black) is a second complete skin for tests and the library.
 Two quirk fixtures exercise the parser: nested/odd case, and malformed files.
@@ -326,7 +326,7 @@ PHOSPHOR = Palette(
     danger=(255, 96, 78),
     white=(236, 244, 240),
     vis_bg=(4, 6, 8),
-    title="PHOSPHOR MINE",
+    title="AMPINATOR MINE",
     pl_bg=(7, 8, 10),
     normal=(93, 255, 154),
     current=(255, 255, 255),
@@ -897,7 +897,7 @@ def skin_note(name: str) -> str:
         "Original pixel art in the classic skin layout.\n"
         "Original art. Not a copy of another player's default skin.\n"
         "The sprite slots match the classic format so a player can blit them.\n"
-        "You can copy this file freely with Phosphor.\n"
+        "You can copy this file freely with Ampinator.\n"
     )
 
 
@@ -986,7 +986,7 @@ def write_malformed_fixture(path: Path) -> None:
 
 
 def main() -> None:
-    phosphor = build_files(PHOSPHOR, "Phosphor Mine")
+    phosphor = build_files(PHOSPHOR, "Ampinator Mine")
     ember = build_files(EMBER, "Ember")
     targets = [
         ROOT / "app/src/main/assets/skins/phosphor-mine.wsz",

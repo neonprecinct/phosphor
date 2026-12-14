@@ -105,8 +105,8 @@ class TimeDisplayTest {
     @Test
     fun phosphorEmberAndXtClocksStayBrightInsideTheDigitCells() {
         listOf(
-            "phosphor.wsz" to "Phosphor",
-            "phosphor-mine.wsz" to "Phosphor Mine",
+            "phosphor.wsz" to "Ampinator",
+            "phosphor-mine.wsz" to "Ampinator Mine",
             "neon-bubblegum.wsz" to "Neon Bubblegum",
             "ember.wsz" to "Ember",
             "xt-5160.wsz" to "XT 5160",
@@ -123,7 +123,7 @@ class TimeDisplayTest {
                 assertTrue("$title remaining $x", bright(remaining, x, MainGeom.DIGIT_Y, 9, 13) >= 8)
             }
             if (skin.sheet("nums_ex") != null) {
-                // Phosphor's minus is a one-pixel amber stroke, so only its core clears 160.
+                // Ampinator's minus is a one-pixel amber stroke, so only its core clears 160.
                 val minus = if (file == "phosphor.wsz") 4 else 8
                 assertTrue("$title minus", bright(remaining, MainGeom.MINUS_X, MainGeom.DIGIT_Y, 9, 13) >= minus)
             }

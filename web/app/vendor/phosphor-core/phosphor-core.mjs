@@ -4859,7 +4859,7 @@ function RenderState(status, positionMs, durationMs, remaining, blinkOff, title,
   durationMs = durationMs === VOID ? new Long(0, 0) : durationMs;
   remaining = remaining === VOID ? false : remaining;
   blinkOff = blinkOff === VOID ? false : blinkOff;
-  title = title === VOID ? 'PHOSPHOR  -  OPEN FILES TO PLAY' : title;
+  title = title === VOID ? 'AMPINATOR  -  OPEN FILES TO PLAY' : title;
   marqueePx = marqueePx === VOID ? 0 : marqueePx;
   kbps = kbps === VOID ? '' : kbps;
   khz = khz === VOID ? '' : khz;
@@ -5890,7 +5890,7 @@ function state($this) {
   }
   var transport = tmp_0;
   var item_0 = $this.at_1.gk();
-  var title = item_0 == null ? 'PHOSPHOR - DROP AUDIO OR OPEN A FOLDER' : isBlank(item_0.ej_1) ? item_0.dj_1 : item_0.ej_1 + ' - ' + item_0.dj_1;
+  var title = item_0 == null ? 'AMPINATOR - DROP AUDIO OR OPEN A FOLDER' : isBlank(item_0.ej_1) ? item_0.dj_1 : item_0.ej_1 + ' - ' + item_0.dj_1;
   var tmp_1;
   var tmp_2;
   if (transport.equals(TransportStatus_STOPPED_getInstance())) {
@@ -6434,7 +6434,7 @@ protoOf(WebPlayer).displayTitle = function () {
   var tmp0_elvis_lhs = this.at_1.gk();
   var tmp;
   if (tmp0_elvis_lhs == null) {
-    return 'Phosphor';
+    return 'Ampinator';
   } else {
     tmp = tmp0_elvis_lhs;
   }

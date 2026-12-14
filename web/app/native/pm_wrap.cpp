@@ -49,7 +49,7 @@ int pm_init(int w, int h) {
         SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
         SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 0);
         window = SDL_CreateWindow(
-            "phosphor",
+            "Ampinator",
             SDL_WINDOWPOS_UNDEFINED,
             SDL_WINDOWPOS_UNDEFINED,
             w,

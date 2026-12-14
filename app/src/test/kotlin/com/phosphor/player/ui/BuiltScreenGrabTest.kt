@@ -50,7 +50,7 @@ class BuiltScreenGrabTest {
     fun grabPhoneScreens() {
         val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
         val bytes = activity.assets.open("skins/phosphor.wsz").readBytes()
-        val skin = SkinLoader.load(bytes, "Phosphor", AndroidImages)
+        val skin = SkinLoader.load(bytes, "Ampinator", AndroidImages)
         val out = File("/opt/cursor/artifacts").apply { mkdirs() }
         val also = File("/workspace/artifacts").apply { mkdirs() }
 

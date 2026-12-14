@@ -25,7 +25,7 @@ const skinBytes = new Map<string, { title: string; bytes: Uint8Array }>();
 let presets: { name: string; text: string }[] = [];
 let presetIndex = 0;
 let eqPresetIndex = 0;
-let activeSkin = "PHOSPHOR";
+let activeSkin = "AMPINATOR";
 let menuOpen = false;
 let slider: Spot | null = null;
 let dragFrom = -1;
@@ -163,7 +163,7 @@ async function boot() {
   try {
     const catalog = await fetch("/catalog.json").then((res) => res.json()) as { skins: string[]; presets: string[] };
     const phosphor = await fetch("/skins/phosphor.wsz").then((res) => res.arrayBuffer());
-    applySkin(new Uint8Array(phosphor), "Phosphor", "phosphor.wsz");
+    applySkin(new Uint8Array(phosphor), "Ampinator", "phosphor.wsz");
     const cards: SkinCard[] = [];
     for (const name of catalog.skins) {
       const bytes = name === "phosphor.wsz" ? new Uint8Array(phosphor) : new Uint8Array(await fetch(`/skins/${encodeURIComponent(name)}`).then((res) => res.arrayBuffer()));
@@ -171,7 +171,7 @@ async function boot() {
       skinBytes.set(name, { title, bytes });
       cards.push({ name, title, image: preview(bytes, title), bundled: true });
     }
-    library.setSkins(cards, "PHOSPHOR");
+    library.setSkins(cards, "AMPINATOR");
     presets = [];
     for (const name of catalog.presets) {
       const text = await fetch(`/presets/${encodeURIComponent(name)}`).then((res) => res.text());
@@ -188,7 +188,7 @@ async function boot() {
     }
     debug.ready = true;
   } catch (err) {
-    showError(err instanceof Error ? err.message : "Phosphor failed to start");
+    showError(err instanceof Error ? err.message : "Ampinator failed to start");
   }
 }
 
@@ -431,7 +431,7 @@ async function startIndex(index: number, loop: boolean) {
 async function testTone() {
   await engine.unlock();
   engine.makeTone();
-  const index = player.addTrack(engine.toneUri(), "Test tone", "Phosphor", "Generated", 4000);
+  const index = player.addTrack(engine.toneUri(), "Test tone", "Ampinator", "Generated", 4000);
   await startIndex(index, true);
 }
 
@@ -600,7 +600,7 @@ function syncSession() {
   }
   const track = player.track(player.currentIndex());
   navigator.mediaSession.metadata = new MediaMetadata({
-    title: track.index < 0 ? "Phosphor" : track.title,
+    title: track.index < 0 ? "Ampinator" : track.title,
     artist: track.artist,
     album: track.album,
   });
@@ -619,7 +619,7 @@ function showError(message: string) {
 }
 
 function skinTitle(name: string): string {
-  return titleFromName(name).replace(/-/g, " ").toUpperCase();
+  return titleFromName(name).replace(/-/g, " ").toUpperCase().replaceAll("PHOSPHOR", "AMPINATOR");
 }
 
 function vertical(spot: Spot, y: number): number {

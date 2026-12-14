@@ -800,7 +800,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun optionsModel(anchor: SkinControl?, window: SkinWindow?, child: Boolean) = OverlayModel(
-        "PHOSPHOR",
+        "AMPINATOR",
         listOf(
             "skins" to "SKINS",
             "eq" to "EQUALIZER",
@@ -936,7 +936,7 @@ class MainActivity : ComponentActivity() {
         } + listOf(
             "import" to "IMPORT WSZ",
             "apply" to "KEEP THIS SKIN",
-            "default" to "USE PHOSPHOR",
+            "default" to "USE AMPINATOR",
             "delete" to "DELETE THIS SKIN",
             "close" to "CLOSE",
         )
@@ -1550,7 +1550,7 @@ class MainActivity : ComponentActivity() {
             reorderMode -> SkinView.REORDER_BANNER
             banner != null -> banner!!
             bridge.skipBanner() != null -> bridge.skipBanner()!!
-            playing == null -> "PHOSPHOR  -  OPEN FILES TO PLAY"
+            playing == null -> "AMPINATOR  -  OPEN FILES TO PLAY"
             else -> listOf(playing.artist, playing.title, playing.album).filter { it.isNotBlank() }.joinToString(" - ").uppercase()
         }
         val status = when (bridge.playlist.status) {
@@ -1665,7 +1665,7 @@ class MainActivity : ComponentActivity() {
         if (index < 0) return
         val old = menus[index]
         menus[index] = when (title) {
-            "PHOSPHOR" -> optionsModel(old.anchor, old.anchorWindow, old.child)
+            "AMPINATOR" -> optionsModel(old.anchor, old.anchorWindow, old.child)
             "SETTINGS" -> settingsModel(old.child).copy(anchor = old.anchor, anchorWindow = old.anchorWindow)
             "SKINS" -> skinOverlay().copy(child = old.child, anchor = old.anchor, anchorWindow = old.anchorWindow)
             else -> return

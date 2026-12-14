@@ -1,8 +1,8 @@
 # Winamp Classic 2.x skin format
 
-This is the format Phosphor loads. Numbers were checked against skins of this era and against the sprite map and window CSS in Webamp (`packages/webamp/js/skinSprites.ts`, `packages/webamp/css/main-window.css`, `equalizer-window.css`, `playlist-window.css`, MIT). Phosphor reimplements parsing and drawing; it does not vendor that source.
+This is the format Ampinator loads. Numbers were checked against skins of this era and against the sprite map and window CSS in Webamp (`packages/webamp/js/skinSprites.ts`, `packages/webamp/css/main-window.css`, `equalizer-window.css`, `playlist-window.css`, MIT). Ampinator reimplements parsing and drawing; it does not vendor that source.
 
-A `.wsz` file is a zip archive. Some skins also ship as a loose folder. Paths may be any case. Authors often wrap everything in one top-level folder. Phosphor looks up files by base name, prefers a root entry over a nested one, and lets the last duplicate win.
+A `.wsz` file is a zip archive. Some skins also ship as a loose folder. Paths may be any case. Authors often wrap everything in one top-level folder. Ampinator looks up files by base name, prefers a root entry over a nested one, and lets the last duplicate win.
 
 Bitmap sheets are Windows BMP (1/4/8/24/32-bit, uncompressed, and 16/32-bit bitfields). Bottom-up and top-down rows are both accepted, as are `BITMAPINFOHEADER` and the older 12-byte core header. PNG sheets (a WACUP-era extension, same base name) are accepted on Android. RLE-compressed BMPs are rejected and the sprite falls back.
 
@@ -106,7 +106,7 @@ Windowshade collapses the main window to 14px and uses the shade strip in `title
 
 Row order for shuffle and repeat is normal, pressed, selected, selected+pressed.
 
-`text.bmp` is 155×18: 31 columns × 5px, 3 rows × 6px. There is no gap between cells. The background color is the top-left pixel of the sheet; Phosphor treats that RGB as transparent and can recolor the ink for playlist rows.
+`text.bmp` is 155×18: 31 columns × 5px, 3 rows × 6px. There is no gap between cells. The background color is the top-left pixel of the sheet; Ampinator treats that RGB as transparent and can recolor the ink for playlist rows.
 
 Cell map (row, column), lowercase folded to upper case:
 
@@ -146,7 +146,7 @@ On / Auto source cells (all 12px tall at y=119):
 | On (26 wide) | x=10 | x=128 | x=69 | x=187 |
 | Auto (32 wide) | x=36 | x=154 | x=95 | x=213 |
 
-Graph background (0, 294, 113×19). Vertical color strip (115, 294, 1×19) colors the curve from top to bottom. Preamp line (0, 314, 113×1). Phosphor draws a piecewise-linear curve through the ten bands, which is simpler than Winamp's spline.
+Graph background (0, 294, 113×19). Vertical color strip (115, 294, 1×19) colors the curve from top to bottom. Preamp line (0, 314, 113×1). Ampinator draws a piecewise-linear curve through the ten bands, which is simpler than Winamp's spline.
 
 Presets button: (224, 164, 44×12) and pressed (224, 176).
 
@@ -181,7 +181,7 @@ Menu buttons, each 22×18, normal in the left column and pressed 23px to the rig
 
 Closed-menu hit targets sit on the bottom bar: ADD (14, bottom-12), REM (43), SEL (72), MISC (101), LIST (22px from the right edge of the bottom-right piece). Scroll step buttons are 8×5 at the top of the bottom-right corner.
 
-The list interior is not a bitmap. It is filled with `NormalBG` from `pledit.txt`. Text uses the bitmap font, recolored to `Normal` or `Current`, with `SelectedBG` behind selected rows. Winamp itself used a named GDI font here; Phosphor uses the skin's `text.bmp` so the letters still come from the skin and the colors still come from `pledit.txt`.
+The list interior is not a bitmap. It is filled with `NormalBG` from `pledit.txt`. Text uses the bitmap font, recolored to `Normal` or `Current`, with `SelectedBG` behind selected rows. Winamp itself used a named GDI font here; Ampinator uses the skin's `text.bmp` so the letters still come from the skin and the colors still come from `pledit.txt`.
 
 ## pledit.txt
 
@@ -198,13 +198,13 @@ mbFG=#000000
 mbBG=#FFFFFF
 ```
 
-Keys are case-insensitive. A missing `#` is added. Anything after six hex digits is cut off, because real skins sometimes write too many characters. Unparseable values keep the default. `mbFG` / `mbBG` color the text menus Phosphor draws for the main menu and skin library. `Font` is recorded and ignored for drawing (the bitmap font is used instead).
+Keys are case-insensitive. A missing `#` is added. Anything after six hex digits is cut off, because real skins sometimes write too many characters. Unparseable values keep the default. `mbFG` / `mbBG` color the text menus Ampinator draws for the main menu and skin library. `Font` is recorded and ignored for drawing (the bitmap font is used instead).
 
 ## viscolor.txt
 
 Up to 24 lines of `R,G,B`. Blank lines and `//` or `;` comments are skipped. A trailing comment on a color line is allowed. Missing lines are padded with the classic default palette. Extra lines are ignored.
 
-Phosphor uses the indices as:
+Ampinator uses the indices as:
 
 | Index | Use |
 | --- | --- |
@@ -225,7 +225,7 @@ NumPoints=4
 PointList=0,0,275,0,275,116,0,116
 ```
 
-`NumPoints` may list several polygons (`4,4`). `PointList` accepts commas or spaces. A polygon with fewer than 3 points is dropped. A few skins instead write a count and then `x,y` lines; that form is accepted when `NumPoints` is absent. A broken section is ignored. Phosphor parses regions and keeps them on the loaded skin. The phone layout stays rectangular so the stacked windows and their hit targets do not lose corners; see limitations.
+`NumPoints` may list several polygons (`4,4`). `PointList` accepts commas or spaces. A polygon with fewer than 3 points is dropped. A few skins instead write a count and then `x,y` lines; that form is accepted when `NumPoints` is absent. A broken section is ignored. Ampinator parses regions and keeps them on the loaded skin. The phone layout stays rectangular so the stacked windows and their hit targets do not lose corners; see limitations.
 
 ## What a minimal skin can omit
 

@@ -12,8 +12,8 @@ class BundledSkinTest {
     @Test
     fun everyBundledSkinParsesAndRenders() {
         val skins = listOf(
-            "phosphor.wsz" to "Phosphor",
-            "phosphor-mine.wsz" to "Phosphor Mine",
+            "phosphor.wsz" to "Ampinator",
+            "phosphor-mine.wsz" to "Ampinator Mine",
             "neon-bubblegum.wsz" to "Neon Bubblegum",
             "ember.wsz" to "Ember",
             "xt-5160.wsz" to "XT 5160",
@@ -27,7 +27,7 @@ class BundledSkinTest {
             "smoked-glass.wsz" to "Smoked Glass",
             "kitchen-table-radio.wsz" to "Kitchen Table Radio",
             "candy-colored-pocket.wsz" to "Candy Colored Pocket",
-            "phosphor-night-bus.wsz" to "Phosphor Night Bus",
+            "phosphor-night-bus.wsz" to "Ampinator Night Bus",
         )
         assertEquals(16, skins.size)
         for ((file, title) in skins) {

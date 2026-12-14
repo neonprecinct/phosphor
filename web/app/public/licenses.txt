@@ -1,4 +1,4 @@
-Phosphor is free software under the GNU General Public License, version 3 or later.
+Ampinator is free software under the GNU General Public License, version 3 or later.
 Source: https://github.com/neonprecinct/phosphor
 
 The browser build links projectM 4.1.4 (tag v4.1.4) as WebAssembly.

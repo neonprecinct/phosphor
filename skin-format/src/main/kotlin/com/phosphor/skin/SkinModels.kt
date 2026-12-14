@@ -102,7 +102,7 @@ class RenderState(
     val durationMs: Long = 0,
     val remaining: Boolean = false,
     val blinkOff: Boolean = false,
-    val title: String = "PHOSPHOR  -  OPEN FILES TO PLAY",
+    val title: String = "AMPINATOR  -  OPEN FILES TO PLAY",
     val marqueePx: Int = 0,
     val kbps: String = "",
     val khz: String = "",

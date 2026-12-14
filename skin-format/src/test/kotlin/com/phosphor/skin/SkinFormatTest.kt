@@ -12,7 +12,7 @@ import org.junit.Test
 class SkinFormatTest {
     @Test
     fun phosphorSkinDecodesEverySheet() {
-        val skin = load("phosphor.wsz", "Phosphor")
+        val skin = load("phosphor.wsz", "Ampinator")
         assertEquals(275, skin.sheet("main")!!.width)
         assertEquals(116, skin.sheet("main")!!.height)
         assertNotNull(skin.sheet("eqmain"))
@@ -82,7 +82,7 @@ class SkinFormatTest {
 
     @Test
     fun emberUsesADifferentPalette() {
-        val phosphor = load("phosphor.wsz", "Phosphor")
+        val phosphor = load("phosphor.wsz", "Ampinator")
         val ember = load("ember.wsz", "Ember")
         assertTrue(phosphor.playlist.normal != ember.playlist.normal)
         assertEquals(136, ember.sheet("cbuttons")!!.width)
@@ -159,7 +159,7 @@ class SkinFormatTest {
     @Test
     fun missingTransportSheetFallsBackWhenTheResolverSaysSo() {
         val primary = load("nested-case.wsz", "Nested")
-        val fallback = load("phosphor.wsz", "Phosphor")
+        val fallback = load("phosphor.wsz", "Ampinator")
         val images = SkinImages(primary, fallback)
         assertNull(primary.sheet("volume"))
         assertNotNull(images.sheet("volume"))
@@ -192,7 +192,7 @@ class SkinFormatTest {
 
     @Test
     fun bitmapRoundTripKeepsAKnownPixel() {
-        val skin = load("phosphor.wsz", "Phosphor")
+        val skin = load("phosphor.wsz", "Ampinator")
         val text = skin.sheet("text")!!
         assertEquals(155, text.width)
         assertEquals(18, text.height)
