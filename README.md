@@ -84,7 +84,7 @@ The debug APK is `app/build/outputs/apk/debug/app-debug.apk`. It is signed with 
 
 The file is `app/build/outputs/bundle/release/app-release.aab`. Sign it with the Play upload key before you upload it. The debug APK uses the debug certificate, so a debug install and a Play install do not replace each other.
 
-`tools/fetch_native_sources.sh` clones the FFmpeg and projectM commits and applies the patches in `tools/`. `tools/build_projectm.sh` rebuilds the projectM shared libraries. `tools/build_ffmpeg.sh` and `tools/link_ffmpeg_jni.sh` rebuild the LGPL FFmpeg WMA decoder (`libffmpegJNI.so`). Publish `docs/privacy.html` with GitHub Pages from the `/docs` folder and put https://neonprecinct.github.io/phosphor/privacy.html in the Play listing. The contact on that page is an issue at https://github.com/neonprecinct/phosphor/issues. `data-safety.md` and `store-listing.md` are the console answers. Source for Phosphor is https://github.com/neonprecinct/phosphor.
+`tools/fetch_native_sources.sh` clones the FFmpeg and projectM commits and applies the patches in `tools/`. `tools/build_projectm.sh` rebuilds the projectM shared libraries. `tools/build_ffmpeg.sh` and `tools/link_ffmpeg_jni.sh` rebuild the LGPL FFmpeg WMA decoder (`libffmpegJNI.so`). Publish `docs/privacy.html` with GitHub Pages from the `/docs` folder and put https://neonprecinct.github.io/phosphor/privacy.html in the Play listing. The contact on that page is ampinator@agentmail.to, or an issue at https://github.com/neonprecinct/phosphor/issues. `data-safety.md` and `store-listing.md` are the console answers. Source for Phosphor is https://github.com/neonprecinct/phosphor.
 
 ### Install on a device
 

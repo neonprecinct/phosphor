@@ -57,7 +57,7 @@ Not declared, and do not add them: `MANAGE_EXTERNAL_STORAGE`, `INTERNET`, advert
 
 ## Privacy policy URL
 
-Paste https://neonprecinct.github.io/phosphor/privacy.html into the store listing and the Data safety form. The page to publish is `docs/privacy.html` (GitHub Pages from the `/docs` folder on https://github.com/neonprecinct/phosphor). The same text is in `privacy-policy.md`, `privacy-policy.html`, and the in-app copy `app/src/main/assets/privacy-policy.md`. The contact on each copy is an issue at https://github.com/neonprecinct/phosphor/issues.
+Paste https://neonprecinct.github.io/phosphor/privacy.html into the store listing and the Data safety form. The page to publish is `docs/privacy.html` (GitHub Pages from the `/docs` folder on https://github.com/neonprecinct/phosphor). The same text is in `privacy-policy.md`, `privacy-policy.html`, and the in-app copy `app/src/main/assets/privacy-policy.md`. The contact on each copy is ampinator@agentmail.to, or an issue at https://github.com/neonprecinct/phosphor/issues.
 
 ## Price
 
