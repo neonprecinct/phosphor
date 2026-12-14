@@ -85,8 +85,8 @@ declare module "phosphor-core" {
     applyPreset(name: string): boolean;
     bandHz(index: number): number;
     sliderDb(slider: number): number;
-    setBars(levels: number[]): void;
-    setFormat(sampleRate: number, channelCount: number): void;
+    setBars(packed: string): void;
+    setFormat(sampleRate: number, channelCount: number, byteLength: number, durationMs: number): void;
     setPressed(name: string, extra: number): void;
     clearPressed(): void;
     toggleEqWindow(): void;

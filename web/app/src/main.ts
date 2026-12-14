@@ -65,8 +65,12 @@ window.addEventListener("drop", (event) => {
   if (event.dataTransfer?.files.length) void takeFiles(event.dataTransfer.files);
 });
 window.addEventListener("resize", () => {
-  visSized = false;
   draw();
+  void ensureVis();
+});
+window.addEventListener("orientationchange", () => {
+  draw();
+  void ensureVis();
 });
 window.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && full) toggleFull();
@@ -191,7 +195,11 @@ async function boot() {
 function tick() {
   if (engine.playing) {
     player.notePosition(engine.positionMs());
-    player.setBars(engine.bars());
+    const levels = engine.bars();
+    player.setBars(levels);
+    debug.bars = levels;
+    debug.kbps = engine.kbpsLabel;
+    debug.khz = engine.khzLabel;
     syncSession();
   }
   const pcm = engine.drainPcm();
@@ -244,13 +252,29 @@ function placeHandles(frame: PlayerFrame) {
   });
 }
 
+function backingSize(el: HTMLElement): { w: number; h: number } | null {
+  const rect = el.getBoundingClientRect();
+  if (rect.width < 16 || rect.height < 16) return null;
+  const dpr = window.devicePixelRatio || 1;
+  return {
+    w: Math.max(16, Math.round(rect.width * dpr)),
+    h: Math.max(16, Math.round(rect.height * dpr)),
+  };
+}
+
 async function ensureVis() {
-  const width = Math.max(32, Math.round(full ? fullscreen.clientWidth : host.clientWidth) || 640);
-  const height = Math.max(32, Math.round(full ? fullscreen.clientHeight : host.clientHeight) || 360);
-  const ok = await milk.start(width, height);
+  const el = full ? fullscreen : host;
+  const size = backingSize(el);
+  if (!size) return;
+  const ok = await milk.start(size.w, size.h);
   visSized = ok;
   if (!ok && milk.error) showError(milk.error);
-  debug.vis = { width, height, ok };
+  debug.vis = {
+    css: { w: Math.round(el.getBoundingClientRect().width), h: Math.round(el.getBoundingClientRect().height) },
+    buffer: { w: vis.width, h: vis.height },
+    dpr: window.devicePixelRatio || 1,
+    ok,
+  };
 }
 
 function landscape(): boolean {
@@ -557,7 +581,8 @@ async function toggleFull() {
   if (full) fullscreen.appendChild(vis);
   else host.appendChild(vis);
   host.hidden = full;
-  visSized = false;
+  draw();
+  await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
   await ensureVis();
   draw();
 }

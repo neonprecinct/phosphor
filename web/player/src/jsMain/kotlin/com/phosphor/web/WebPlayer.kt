@@ -287,17 +287,29 @@ class WebPlayer {
     fun bandHz(index: Int): Double = EqBandMapper.winampHz.getOrElse(index) { 1000.0 }
     fun sliderDb(slider: Int): Double = EqBandMapper.sliderToDb(slider)
 
-    fun setBars(levels: Array<Int>) {
+    /** Nineteen bar heights, 0..16, separated by commas. */
+    fun setBars(packed: String) {
+        val parts = packed.split(',')
         for (i in 0 until 19) {
-            val value = levels.getOrElse(i) { 0 }.coerceIn(0, 16)
+            val value = parts.getOrNull(i)?.toIntOrNull()?.coerceIn(0, 16) ?: 0
             bars[i] = value
             if (value >= peaks[i]) peaks[i] = value else if (peaks[i] > 0) peaks[i] -= 1
         }
     }
 
-    fun setFormat(sampleRate: Int, channelCount: Int) {
+    /**
+     * [byteLength] and [durationMs] estimate kbps as bits per millisecond,
+     * which is file bytes × 8 / duration. The skin slots hold three digits and two.
+     */
+    fun setFormat(sampleRate: Int, channelCount: Int, byteLength: Int, durationMs: Int) {
         channels = channelCount.coerceIn(0, 2)
-        khz = if (sampleRate <= 0) "" else (sampleRate / 1000).toString()
+        val khzNum = if (sampleRate <= 0) 0 else (sampleRate + 500) / 1000
+        khz = if (khzNum <= 0) "" else khzNum.toString()
+        if (byteLength > 0 && durationMs > 0) {
+            val kbpsNum = (byteLength.toLong() * 8L / durationMs.toLong()).toInt().coerceAtLeast(1)
+            val text = kbpsNum.toString()
+            kbps = if (text.length <= 3) text else text.take(3)
+        }
     }
 
     fun setPressed(name: String, extra: Int) {

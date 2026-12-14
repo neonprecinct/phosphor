@@ -12,11 +12,14 @@ export class Engine {
   private tap: AudioWorkletNode | null = null;
   private source: AudioBufferSourceNode | null = null;
   private buffers = new Map<string, AudioBuffer>();
+  private sizes = new Map<string, number>();
   private pcm: Float32Array[] = [];
   private startedAt = 0;
   private offset = 0;
   private uri = "";
   playing = false;
+  kbpsLabel = "";
+  khzLabel = "";
 
   constructor(private readonly player: WebPlayer) {
     this.ctx = new AudioContext();
@@ -35,6 +38,9 @@ export class Engine {
     this.volume = this.ctx.createGain();
     this.analyser = this.ctx.createAnalyser();
     this.analyser.fftSize = 2048;
+    this.analyser.minDecibels = -90;
+    this.analyser.maxDecibels = -10;
+    this.analyser.smoothingTimeConstant = 0.75;
     node.connect(this.panner);
     this.panner.connect(this.volume);
     this.volume.connect(this.analyser);
@@ -68,13 +74,14 @@ export class Engine {
     return out;
   }
 
-  bars(): number[] {
+  bars(): string {
     const bins = new Uint8Array(this.analyser.frequencyBinCount);
     this.analyser.getByteFrequencyData(bins);
     const levels: number[] = [];
+    const used = Math.max(8, Math.floor(bins.length * 0.5));
     for (let i = 0; i < 19; i++) {
-      const start = Math.floor((i / 19) ** 1.5 * bins.length);
-      const end = Math.max(start + 1, Math.floor(((i + 1) / 19) ** 1.5 * bins.length));
+      const start = Math.floor((i / 19) ** 1.35 * used);
+      const end = Math.max(start + 1, Math.floor(((i + 1) / 19) ** 1.35 * used));
       let sum = 0;
       let n = 0;
       for (let k = start; k < end && k < bins.length; k++) {
@@ -82,9 +89,9 @@ export class Engine {
         n++;
       }
       const avg = n ? sum / n : 0;
-      levels.push(Math.max(0, Math.min(16, Math.round((avg / 255) * 16))));
+      levels.push(Math.max(0, Math.min(16, Math.round((avg / 200) * 16))));
     }
-    return levels;
+    return levels.join(",");
   }
 
     remember(uri: string, buffer: AudioBuffer) {
@@ -116,6 +123,14 @@ export class Engine {
       }
     }
     this.buffers.set(TONE, buffer);
+    for (let channel = 0; channel < 2; channel++) {
+      const data = buffer.getChannelData(channel);
+      for (let n = 0; n < data.length; n++) {
+        const t = n / rate;
+        data[n] += Math.sin(2 * Math.PI * (channel === 0 ? 110 : 165) * t) * 0.08;
+      }
+    }
+    this.sizes.set(TONE, Math.round(buffer.duration * buffer.sampleRate * buffer.numberOfChannels * 2));
     return buffer;
   }
 
@@ -126,8 +141,22 @@ export class Engine {
   async decode(uri: string, bytes: ArrayBuffer): Promise<void> {
     const buffer = await this.ctx.decodeAudioData(bytes.slice(0));
     this.buffers.set(uri, buffer);
-    this.player.setFormat(buffer.sampleRate, buffer.numberOfChannels);
+    this.sizes.set(uri, bytes.byteLength);
+    this.publishFormat(uri, buffer);
     this.player.learnDuration(this.indexOf(uri), Math.round(buffer.duration * 1000));
+  }
+
+  private publishFormat(uri: string, buffer: AudioBuffer) {
+    const stored = this.sizes.get(uri);
+    const byteLength = stored && stored > 0
+      ? stored
+      : Math.round(buffer.duration * buffer.sampleRate * buffer.numberOfChannels * 2);
+    const durationMs = Math.round(buffer.duration * 1000);
+    this.player.setFormat(buffer.sampleRate, buffer.numberOfChannels, byteLength, durationMs);
+    const khz = Math.round(buffer.sampleRate / 1000);
+    const kbps = Math.max(1, Math.round((byteLength * 8) / durationMs));
+    this.khzLabel = khz > 0 ? String(khz) : "";
+    this.kbpsLabel = String(kbps).slice(0, 3);
   }
 
   playCurrent(loop = false) {
@@ -136,6 +165,7 @@ export class Engine {
     if (track.index < 0) return;
     const buffer = this.buffers.get(track.uri);
     if (!buffer) return;
+    this.publishFormat(track.uri, buffer);
     this.stopSource();
     const source = this.ctx.createBufferSource();
     source.buffer = buffer;

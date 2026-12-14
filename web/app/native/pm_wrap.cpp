@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Thin Emscripten entry for projectM 4.1.4. Preset text is passed in from the page.
 
+#include <GLES3/gl3.h>
 #include <SDL.h>
 #include <emscripten.h>
 #include <emscripten/html5.h>
@@ -21,12 +22,25 @@ static void enable_float_textures() {
     emscripten_webgl_enable_extension(ctx, "EXT_color_buffer_float");
 }
 
+static void resize_surface(int w, int h) {
+    // Updates the drawing buffer without assigning canvas.width from JS, which
+    // would drop the WebGL context and every projectM texture with it.
+    emscripten_set_canvas_element_size("#vis", w, h);
+    if (window) SDL_SetWindowSize(window, w, h);
+    if (gl) {
+        SDL_GL_MakeCurrent(window, gl);
+        glViewport(0, 0, w, h);
+    }
+    if (pm) projectm_set_window_size(pm, static_cast<size_t>(w), static_cast<size_t>(h));
+}
+
 extern "C" {
 
 EMSCRIPTEN_KEEPALIVE
 int pm_init(int w, int h) {
     if (w < 16) w = 16;
     if (h < 16) h = 16;
+    emscripten_set_canvas_element_size("#vis", w, h);
     if (!window) {
         if (SDL_Init(SDL_INIT_VIDEO) != 0) return 0;
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
@@ -44,8 +58,6 @@ int pm_init(int w, int h) {
         if (!window) return 0;
         gl = SDL_GL_CreateContext(window);
         if (!gl) return 0;
-    } else {
-        SDL_SetWindowSize(window, w, h);
     }
     SDL_GL_MakeCurrent(window, gl);
     enable_float_textures();
@@ -54,7 +66,7 @@ int pm_init(int w, int h) {
         if (!pm) return 0;
         projectm_set_fps(pm, 60);
     }
-    projectm_set_window_size(pm, static_cast<size_t>(w), static_cast<size_t>(h));
+    resize_surface(w, h);
     return 1;
 }
 

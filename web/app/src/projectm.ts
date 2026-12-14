@@ -28,11 +28,8 @@ export class Milk {
     const h = Math.max(16, height | 0);
     if (this.ready && this.module) {
       this.module._pm_init(w, h);
-      if (this.text) this.load(this.text);
       return true;
     }
-    this.canvas.width = w;
-    this.canvas.height = h;
     try {
       const imported = await import("./generated/projectm.js") as { default: Factory };
       this.module = await imported.default({
