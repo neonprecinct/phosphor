@@ -75,7 +75,7 @@ https://github.com/neonprecinct/phosphor
 
 It stays available from that repository while binaries of this app are
 offered, and for at least three years after. A copy is also available
-from the developer on request at nathansurvivor007-b6m09y@mail.grokbot.com. The FFmpeg LGPL 2.1 text
+from the developer on request: open an issue at https://github.com/neonprecinct/phosphor/issues. The FFmpeg LGPL 2.1 text
 and the projectM LGPL 2.1 text follow this notice.
 
 Preset 00

@@ -2,7 +2,7 @@
 
 **Last updated:** 7 November 2026
 **App:** Ampinator, Android package `com.phosphor.player`
-**Contact:** nathansurvivor007-b6m09y@mail.grokbot.com
+**Contact:** open an issue at https://github.com/neonprecinct/phosphor/issues
 **Published at:** https://neonprecinct.github.io/phosphor/privacy.html
 
 Ampinator is a music player. It plays audio files that are already on your device, draws skins, and draws a visualizer from the music it is playing.
@@ -29,7 +29,7 @@ The larger visualizer (presets, scopes, Plasma Drift, Morning Route) uses the pl
 
 ## What is stored on the device
 
-Ampinator saves your queue, equalizer, skin choice, and settings in the app's private storage. Imported skin files and imported `.milk` presets are copied there too. Android backup may include that app data if you have backup turned on for the phone. The backup is the phone's backup, not a Ampinator account.
+Ampinator saves your queue, equalizer, skin choice, and settings in the app's private storage. Imported skin files and imported `.milk` presets are copied there too. Android backup may include that app data if you have backup turned on for the phone. The backup is the phone's backup, not an Ampinator account.
 
 ## Notifications
 
@@ -45,4 +45,4 @@ If this policy changes, the updated date above will change, the in-app Privacy s
 
 ## Contact
 
-Questions about this policy go to nathansurvivor007-b6m09y@mail.grokbot.com.
+Questions about this policy: open an issue at https://github.com/neonprecinct/phosphor/issues.
