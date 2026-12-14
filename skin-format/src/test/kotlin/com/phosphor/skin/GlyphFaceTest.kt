@@ -135,11 +135,11 @@ class GlyphFaceTest {
         data class Shot(val name: String, val sheet: DecodedImage, val style: PlaylistStyle, val title: String, val lines: List<String>)
         val shots = listOf(
             Shot("pixel-pet-skins", pixelPet.sheet("text")!!, pixelPet.playlist, "SKINS", marked(skins, "PIXEL PET DREAMS")),
-            Shot("pixel-pet-menu", pixelPet.sheet("text")!!, pixelPet.playlist, "PHOSPHOR", menu),
+            Shot("pixel-pet-menu", pixelPet.sheet("text")!!, pixelPet.playlist, "AMPINATOR", menu),
             Shot("ember-skins", ember.sheet("text")!!, ember.playlist, "SKINS", marked(skins, "EMBER")),
-            Shot("ember-menu", ember.sheet("text")!!, ember.playlist, "PHOSPHOR", menu),
+            Shot("ember-menu", ember.sheet("text")!!, ember.playlist, "AMPINATOR", menu),
             Shot("imported-skins", sampleSheet, sample, "SKINS", marked(skins, "IMPORTED SKIN.WSZ")),
-            Shot("imported-menu", sampleSheet, sample, "PHOSPHOR", menu),
+            Shot("imported-menu", sampleSheet, sample, "AMPINATOR", menu),
         )
         for (shot in shots) {
             val before = menuBitmap(shot.sheet, shot.style, shot.title, shot.lines, shadowAsInk = true)
@@ -213,16 +213,16 @@ class GlyphFaceTest {
     )
 
     private fun skinNames() = listOf(
-        "PHOSPHOR",
+        "AMPINATOR",
         "EMBER",
         "BRASS BEDSIDE RECEIVER",
         "CANDY COLORED POCKET",
         "CYBERPUNK TERMINAL",
-        "PHOSPHOR MINE",
+        "AMPINATOR MINE",
         "NEON BUBBLEGUM",
         "KITCHEN TABLE RADIO",
         "MODULAR SYNTH RACK",
-        "PHOSPHOR NIGHT BUS",
+        "AMPINATOR NIGHT BUS",
         "POCKET CASSETTE DECK",
         "SHORTWAVE",
         "SMOKED GLASS",
@@ -235,7 +235,7 @@ class GlyphFaceTest {
         "FOURTH IMPORT.WSZ",
         "IMPORT WSZ",
         "KEEP THIS SKIN",
-        "USE PHOSPHOR",
+        "USE AMPINATOR",
         "DELETE THIS SKIN",
         "CLOSE",
     )

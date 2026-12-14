@@ -419,7 +419,7 @@ class PlaybackService : MediaLibraryService() {
         val meta = session.player.mediaMetadata
         val title = track?.title?.takeIf { it.isNotBlank() }
             ?: meta.title?.toString()?.takeIf { it.isNotBlank() }
-            ?: "Phosphor"
+            ?: "Ampinator"
         val artist = track?.artist?.takeIf { it.isNotBlank() } ?: meta.artist?.toString().orEmpty()
         val album = track?.album?.takeIf { it.isNotBlank() } ?: meta.albumTitle?.toString().orEmpty()
         val bytes = meta.artworkData?.takeIf { it.isNotEmpty() }
@@ -1348,7 +1348,7 @@ class PlaybackService : MediaLibraryService() {
         private fun renderMainFace(skin: LoadedSkin): ByteArray {
             val state = RenderState(
                 status = TransportStatus.PLAYING,
-                title = skin.name.ifBlank { "PHOSPHOR" },
+                title = skin.name.ifBlank { "AMPINATOR" },
                 volume = volume,
                 balance = balance,
                 shuffle = playlist.shuffle,

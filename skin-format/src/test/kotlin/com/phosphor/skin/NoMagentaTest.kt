@@ -14,8 +14,8 @@ class NoMagentaTest {
     @Test
     fun bundledSkinsHaveNoMagentaInTheirSprites() {
         listOf(
-            "phosphor.wsz" to "Phosphor",
-            "phosphor-mine.wsz" to "Phosphor Mine",
+            "phosphor.wsz" to "Ampinator",
+            "phosphor-mine.wsz" to "Ampinator Mine",
             "neon-bubblegum.wsz" to "Neon Bubblegum",
             "ember.wsz" to "Ember",
             "xt-5160.wsz" to "XT 5160",
@@ -34,7 +34,7 @@ class NoMagentaTest {
 
     @Test
     fun phosphorFaceHasNoMagentaAndNoGreen() {
-        val skin = SkinLoader.load(resource("phosphor.wsz"), "Phosphor")
+        val skin = SkinLoader.load(resource("phosphor.wsz"), "Ampinator")
         val state = RenderState(
             status = TransportStatus.PLAYING,
             positionMs = 55_000L,

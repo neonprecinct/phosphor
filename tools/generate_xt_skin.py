@@ -759,7 +759,7 @@ def readme():
         "Green phosphor displays sit in floppy-bay frames.\n"
         "Not affiliated with any computer manufacturer.\n"
         "No manufacturer logo or wordmark is used.\n"
-        "You can copy this file freely with Phosphor.\n"
+        "You can copy this file freely with Ampinator.\n"
     )
 
 

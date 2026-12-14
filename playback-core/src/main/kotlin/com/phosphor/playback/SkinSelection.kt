@@ -77,12 +77,12 @@ object SkinIds {
     fun idForImportedFile(fileName: String) = "file:$fileName"
 
     /**
-     * A fresh install gets Phosphor.
+     * A fresh install gets Ampinator.
      * An install from 1.1.0 or earlier that still has the green skin saved as
-     * "phosphor" (generation below [AFTER_GREEN]) becomes Phosphor Mine.
+     * "phosphor" (generation below [AFTER_GREEN]) becomes Ampinator Mine.
      * 1.1.1 already stored generation 2, so its "phosphor" selection stays and
      * picks up the rack art that now ships under that id.
-     * Any other saved id is left unchanged. [resolve] uses Phosphor when that id
+     * Any other saved id is left unchanged. [resolve] uses Ampinator when that id
      * is not bundled and not available.
      */
     fun migrate(saved: String?, generation: Int, existingInstall: Boolean): String {
@@ -95,7 +95,7 @@ object SkinIds {
 
     fun canonical(saved: String?): String? = saved?.trim()
 
-    /** Missing, blank, or unavailable ids become Phosphor. Bundled ids are always available. */
+    /** Missing, blank, or unavailable ids become Ampinator. Bundled ids are always available. */
     fun resolve(saved: String?, available: (String) -> Boolean): String {
         val id = canonical(saved)?.trim().orEmpty().ifBlank { return PHOSPHOR }
         if (id in BUNDLED) return id

@@ -1,4 +1,4 @@
-# Play listing — Phosphor 1.1.12
+# Play listing — Ampinator 1.1.12
 
 Fill these in on the store listing. Do not add another company's name, logo, or character. The icon already in the app is a letter P.
 
@@ -6,7 +6,7 @@ Fill these in on the store listing. Do not add another company's name, logo, or 
 
 | Field | Value |
 |---|---|
-| App name | Phosphor |
+| App name | Ampinator |
 | Package | `com.phosphor.player` |
 | Default language | English (United States), unless you want another |
 | Category | Music & Audio |
@@ -25,21 +25,21 @@ That line is 70 characters.
 ## Full description
 
 ```
-Phosphor plays the music already on your phone, including WMA.
+Ampinator plays the music already on your phone, including WMA.
 
 Load a classic skin file (.wsz) you already have, or use one of the original skins that come with the app. The main window, equalizer, and playlist are drawn from the skin. Import a .milk preset from the visualizer menu, or stay with the ones included here.
 
 Ten-band equalizer, playlists, a lock screen, and a notification with playback controls. Android Auto can browse your library and the queue.
 
-The visualizer runs on the phone: presets, scopes, Plasma Drift, and Morning Route. It reads the song Phosphor is playing. Nothing is uploaded.
+The visualizer runs on the phone: presets, scopes, Plasma Drift, and Morning Route. It reads the song Ampinator is playing. Nothing is uploaded.
 
-Phosphor is free and open source. The source code is at https://github.com/neonprecinct/phosphor. It does not include ads, an account, or anything to buy. Your music stays on the device.
+Ampinator is free and open source. The source code is at https://github.com/neonprecinct/phosphor. It does not include ads, an account, or anything to buy. Your music stays on the device.
 ```
 
 ## Graphics
 
 - Icon: the app's letter P. Do not draw another player's llama, wordmark, or a character you do not own.
-- Screenshots: Phosphor and Ember only, phone and a landscape shot if you have one. No imported artist skins, no film stills, no other app's name in the picture.
+- Screenshots: Ampinator and Ember only, phone and a landscape shot if you have one. No imported artist skins, no film stills, no other app's name in the picture.
 - Feature graphic: original. A green P on a dark field matches the icon.
 - Promo video: optional. Same rule.
 

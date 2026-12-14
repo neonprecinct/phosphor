@@ -1,29 +1,29 @@
-# Phosphor
+# Ampinator
 
-Phosphor is an Android music player that loads **classic skin files** (`.wsz`) and draws those skins' own bitmaps. Main window, equalizer, and playlist stack in portrait. Swipe left to right to slide the visualizer over the playlist; swipe the other way, or Back, to put the playlist back. In landscape the three windows stay in a left column and the visualizer, framed with the skin's `pledit.bmp`, fills the right side.
+Ampinator is an Android music player that loads **classic skin files** (`.wsz`) and draws those skins' own bitmaps. Main window, equalizer, and playlist stack in portrait. Swipe left to right to slide the visualizer over the playlist; swipe the other way, or Back, to put the playlist back. In landscape the three windows stay in a left column and the visualizer, framed with the skin's `pledit.bmp`, fills the right side.
 
 It does not redraw skin art and it does not replace skin buttons with Material controls. Layout and scaling are the only adaptations. Parsing, layout, and playback rules are plain Kotlin modules with unit tests. The Android app blits the result and plays audio with Media3.
 
-The bundled art is described under [Default skin](#default-skin) and in the asset notes of `NOTICE.txt`. Phosphor is free, and its own source is GPL-3.0-or-later. See [License](#license).
+The bundled art is described under [Default skin](#default-skin) and in the asset notes of `NOTICE.txt`. Ampinator is free, and its own source is GPL-3.0-or-later. See [License](#license).
 
 ## Screenshots
 
 These are rendered by the layout engine's tests (`LayoutTest`) with the bundled skins, the same layout and skin code the app draws with. They are not captures from a phone.
 
 <p>
-  <img src="docs/previews/phosphor-portrait.png" alt="Phosphor default skin, portrait" width="260">
+  <img src="docs/previews/phosphor-portrait.png" alt="Ampinator default skin, portrait" width="260">
   <img src="docs/previews/ember-portrait.png" alt="Ember skin, portrait" width="260">
   <img src="docs/previews/xt-portrait.png" alt="XT-5160 skin, portrait" width="260">
 </p>
 
 <p>
-  <img src="docs/previews/phosphor-landscape.png" alt="Phosphor default skin, landscape" width="49%">
+  <img src="docs/previews/phosphor-landscape.png" alt="Ampinator default skin, landscape" width="49%">
   <img src="docs/previews/ember-landscape-menu.png" alt="Ember skin, landscape with menu" width="49%">
 </p>
 
 <p>
   <img src="docs/previews/neon-bubblegum-main.png" alt="Neon Bubblegum skin, main window" width="49%">
-  <img src="docs/previews/phosphor-eq.png" alt="Phosphor default skin, ten-band equalizer" width="49%">
+  <img src="docs/previews/phosphor-eq.png" alt="Ampinator default skin, ten-band equalizer" width="49%">
 </p>
 
 ## Features
@@ -34,9 +34,13 @@ These are rendered by the layout engine's tests (`LayoutTest`) with the bundled 
 - Library of the music already on the phone, including WMA through the bundled LGPL FFmpeg decoder.
 - No ads, no account, and nothing to buy.
 
+## Web
+
+The browser app is in `web/app`. It loads the same skins and plays `.milk` presets with projectM compiled to WebAssembly. Build it with `npm --prefix web/app run build`, then serve that build with `npm --prefix web/app run preview`.
+
 ## License
 
-Phosphor is free software under the GNU General Public License, version 3 or later (`GPL-3.0-or-later`). The full text is [`LICENSE`](LICENSE). Source for this app is https://github.com/neonprecinct/phosphor.
+Ampinator is free software under the GNU General Public License, version 3 or later (`GPL-3.0-or-later`). The full text is [`LICENSE`](LICENSE). Source for this app is https://github.com/neonprecinct/phosphor.
 
 The native libraries keep their own licenses. FFmpeg inside `libffmpegJNI.so` is LGPL-2.1 only (no `--enable-gpl` and no `--enable-nonfree`). projectM is LGPL-2.1-or-later and is linked as shared libraries. Those terms, the exact upstream commits, and the written offer are in `app/src/main/assets/licenses/NOTICE.txt`, which is the text on the in-app notices screen.
 
@@ -84,7 +88,7 @@ The debug APK is `app/build/outputs/apk/debug/app-debug.apk`. It is signed with 
 
 The file is `app/build/outputs/bundle/release/app-release.aab`. Sign it with the Play upload key before you upload it. The debug APK uses the debug certificate, so a debug install and a Play install do not replace each other.
 
-`tools/fetch_native_sources.sh` clones the FFmpeg and projectM commits and applies the patches in `tools/`. `tools/build_projectm.sh` rebuilds the projectM shared libraries. `tools/build_ffmpeg.sh` and `tools/link_ffmpeg_jni.sh` rebuild the LGPL FFmpeg WMA decoder (`libffmpegJNI.so`). Publish `docs/privacy.html` with GitHub Pages from the `/docs` folder and put https://neonprecinct.github.io/phosphor/privacy.html in the Play listing. The contact on that page is nathansurvivor007-b6m09y@mail.grokbot.com. `data-safety.md` and `store-listing.md` are the console answers. Source for Phosphor is https://github.com/neonprecinct/phosphor.
+`tools/fetch_native_sources.sh` clones the FFmpeg and projectM commits and applies the patches in `tools/`. `tools/build_projectm.sh` rebuilds the projectM shared libraries. `tools/build_ffmpeg.sh` and `tools/link_ffmpeg_jni.sh` rebuild the LGPL FFmpeg WMA decoder (`libffmpegJNI.so`). Publish `docs/privacy.html` with GitHub Pages from the `/docs` folder and put https://neonprecinct.github.io/phosphor/privacy.html in the Play listing. The contact on that page is an issue at https://github.com/neonprecinct/phosphor/issues. `data-safety.md` and `store-listing.md` are the console answers. Source for Ampinator is https://github.com/neonprecinct/phosphor.
 
 ### Install on a device
 
@@ -103,7 +107,7 @@ The options menu is the top-left button on the main window (also the **O** clutt
 
 - **Open files** and **Add folder** use the system picker. Permissions are persisted, so the queue survives a restart.
 - **Music library** lists MediaStore audio after you allow audio access.
-- **Skins** previews a skin before **Apply**. Playback keeps going. **Use Phosphor** restores the bundled default. **Import WSZ** takes a classic skin file (`.wsz`) from storage, including one you already own.
+- **Skins** previews a skin before **Apply**. Playback keeps going. **Use Ampinator** restores the bundled default. **Import WSZ** takes a classic skin file (`.wsz`) from storage, including one you already own.
 - **Delete preview** removes an imported skin. Bundled skins stay.
 
 The playlist **ADD / REM / SEL / MISC / LIST** buttons open the skin's own menu sprites. Double-tap a row to play it. A short drag scrolls the list; hold, then drag, to reorder the selection. The time digits toggle elapsed and remaining. The visualizer starts on the spectrum and cycles spectrum, oscilloscope, and off. The first time it would appear, the player explains why Android asks for microphone access. That permission only reads this player's own playback, and a denial leaves the skin's painted well in place. The preset menu can import a `.milk` file and can delete ones you imported.
@@ -112,9 +116,9 @@ The playlist **ADD / REM / SEL / MISC / LIST** buttons open the skin's own menu 
 
 This project does not bundle another player's default skin.
 
-The bundled default is **Phosphor**, a brushed-aluminum rack face (`phosphor.wsz`). New installs get that skin, and so does an upgrade that was already on the Phosphor id. **Phosphor Mine** is the previous green Phosphor (`tools/generate_skins.py`, id `phosphor-mine`); an upgrade from 1.1.0 or earlier that had the green skin selected keeps it. **Neon Bubblegum** is a third bundled skin. **Ember** is another original palette. **XT 5160** is a beige case with pearl and gray keycaps, a small blue three-bar badge, floppy-bay frames, and green-phosphor displays (`tools/generate_xt_skin.py`). Also bundled: Shortwave, Cyberpunk Terminal, Pocket Cassette Deck, Pixel Pet Dreams, Modular Synth Rack, Vaporwave Mall Kiosk, Brass Bedside Receiver, Smoked Glass, Kitchen Table Radio, Candy Colored Pocket, and Phosphor Night Bus. The skins ship as `.wsz` files under `app/src/main/assets/skins/`. The Skins list scrolls when it is taller than the screen. You can copy them. They do not use another company's names or logos.
+The bundled default is **Ampinator**, a brushed-aluminum rack face (`phosphor.wsz`). New installs get that skin, and so does an upgrade that was already on the default skin id. **Ampinator Mine** is the previous green Ampinator (`tools/generate_skins.py`, id `phosphor-mine`); an upgrade from 1.1.0 or earlier that had the green skin selected keeps it. **Neon Bubblegum** is a third bundled skin. **Ember** is another original palette. **XT 5160** is a beige case with pearl and gray keycaps, a small blue three-bar badge, floppy-bay frames, and green-phosphor displays (`tools/generate_xt_skin.py`). Also bundled: Shortwave, Cyberpunk Terminal, Pocket Cassette Deck, Pixel Pet Dreams, Modular Synth Rack, Vaporwave Mall Kiosk, Brass Bedside Receiver, Smoked Glass, Kitchen Table Radio, Candy Colored Pocket, and Ampinator Night Bus. The skins ship as `.wsz` files under `app/src/main/assets/skins/`. The Skins list scrolls when it is taller than the screen. You can copy them. They do not use another company's names or logos.
 
-A real base skin, or any other classic skin, loads through **Import WSZ**. Missing sheets fall back to Phosphor's sprite for that sheet only.
+A real base skin, or any other classic skin, loads through **Import WSZ**. Missing sheets fall back to Ampinator's sprite for that sheet only.
 
 ## Modules
 
@@ -129,7 +133,7 @@ A real base skin, or any other classic skin, loads through **Import WSZ**. Missi
 
 ## Pictures
 
-`docs/previews/` holds off-device renders of Phosphor and Ember in both orientations. They use the same layout math and the same sprite blitter as the app, drawn with Java2D nearest-neighbor.
+`docs/previews/` holds off-device renders of Ampinator and Ember in both orientations. They use the same layout math and the same sprite blitter as the app, drawn with Java2D nearest-neighbor.
 
 An Android 34 emulator was booted here and `app-debug.apk` installed and launched (`com.phosphor.player.MainActivity` resumed, and a thread bug in startup was fixed after the first crash). The emulator was running nested, without a usable GPU framebuffer: `adb screencap` was solid black and the emulator window stayed blank, so there are no device screenshots. The previews are the visual check.
 

@@ -12,7 +12,7 @@ The skin tests load `.wsz` archives generated for this project:
 | Archive | What it proves |
 | --- | --- |
 | `phosphor.wsz` | Rack default skin: every sheet decodes, playlist colors and regions parse |
-| `phosphor-mine.wsz` | The previous green Phosphor, kept for upgrades that had it selected |
+| `phosphor-mine.wsz` | The previous green Ampinator, kept for upgrades that had it selected |
 | `neon-bubblegum.wsz` | Bundled Neon Bubblegum skin |
 | `ember.wsz` | A second complete skin with a different palette and the same sprite slots |
 | `xt-5160.wsz` | Bundled beige keycap skin: green-phosphor displays, floppy bays, standard sheets |
@@ -29,8 +29,8 @@ Playback tests cover next/previous, repeat-one on track end, crop, reorder, dupl
 
 1. Build and install the debug APK (`README.md`).
 2. Download a `.wsz` you have the right to use. The Winamp Skin Museum (https://skins.webamp.org) is a public archive of classic skins; check the author's terms before you keep a copy. A `base-2.91.wsz` you already have from a Winamp install is the best compatibility check.
-3. Open Phosphor, tap the main window's menu button, **Skins**, **Import WSZ**, and pick the file.
-4. The skin should preview immediately and playback should keep going. Tap **Apply preview** to keep it. **Use Phosphor** puts the original default back.
+3. Open Ampinator, tap the main window's menu button, **Skins**, **Import WSZ**, and pick the file.
+4. The skin should preview immediately and playback should keep going. Tap **Apply preview** to keep it. **Use Ampinator** puts the original default back.
 5. Walk the main window: previous, play, pause, stop, next, eject, seek, volume, balance, shuffle, repeat, EQ and playlist toggles, the time digits, and the visualizer. The analyzer starts on spectrum. The first time it would show, the in-app explanation asks before the microphone permission. With a track playing and the permission granted, logcat tag `Phosphor` prints `vis fft max=` about once a second, plus `vis attached session=` when the effect binds. Pause, leave the app, or turn the screen off and capture stops.
 6. Open the equalizer. On, Auto, Presets, preamp, and each band should move the skin's own slider art, and the sound should change with them on any device. On is a bypass once the gains have eased back to flat. Presets load Winamp's classic curves into the sliders. Logcat tag `Phosphor` prints `eq apply` when a slider moves and, about once a second while audio is running, `eq rms in= out= ratioDb=`.
 7. Open ADD, REM, SEL, and MISC. The pop-ups should be the skin's `pledit.bmp` sprites, not platform buttons. Add a few files, select a row, drag-reorder, double-tap to play, crop, and clear.
@@ -39,24 +39,24 @@ Playback tests cover next/previous, repeat-one on track end, crop, reorder, dupl
 
 ## Android Auto
 
-Phosphor exposes the same player through `MediaLibraryService`. Auto shows the standard now-playing screen only: play, pause, next, previous, seek, title, artist, and artwork. There is no equalizer, playlist editor, or skin UI. The browse list is **Now Playing** and **All songs**.
+Ampinator exposes the same player through `MediaLibraryService`. Auto shows the standard now-playing screen only: play, pause, next, previous, seek, title, artist, and artwork. There is no equalizer, playlist editor, or skin UI. The browse list is **Now Playing** and **All songs**.
 
 On a phone with a sideloaded debug APK:
 
 1. Install Android Auto from Play if it is not already there.
 2. Open Android Auto’s settings, tap the version label about ten times until developer mode turns on.
 3. Open the developer settings and enable **Unknown sources**.
-4. Plug the phone into a car or the Desktop Head Unit. Phosphor should appear as a media app.
+4. Plug the phone into a car or the Desktop Head Unit. Ampinator should appear as a media app.
 
 Album art from the file is what Auto shows when the track has it. Otherwise Auto uses the same per-theme lock-screen picture. With Auto disconnected, the phone lock screen is unchanged.
 
 ## What a bad skin should do
 
 - Odd folder layout or `Main.BMP` versus `main.bmp` still loads.
-- A missing `eq_ex.bmp` or `region.txt` still draws, using Phosphor for that missing sheet. A missing `nums_ex.bmp` still draws the clock from that skin's `numbers.bmp`, and only then from Phosphor's numbers.
+- A missing `eq_ex.bmp` or `region.txt` still draws, using Ampinator for that missing sheet. A missing `nums_ex.bmp` still draws the clock from that skin's `numbers.bmp`, and only then from Ampinator's numbers.
 - A corrupt bitmap is skipped. Other sheets from that skin still apply.
 - A zip entry with `..` is ignored.
 
 ## Visual check without a phone
 
-`docs/previews/` is Phosphor and Ember, portrait and landscape, from the unit-test renderer. It is the same composer the app uses. It is not a capture of `app-debug.apk` on a device.
+`docs/previews/` is Ampinator and Ember, portrait and landscape, from the unit-test renderer. It is the same composer the app uses. It is not a capture of `app-debug.apk` on a device.

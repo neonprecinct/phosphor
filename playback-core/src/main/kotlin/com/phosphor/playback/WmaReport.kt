@@ -21,7 +21,7 @@ data class WmaProbe(
 
 object WmaReport {
     fun text(probe: WmaProbe): String = buildString {
-        appendLine("Phosphor ${probe.versionName} WMA diagnostics")
+        appendLine("Ampinator ${probe.versionName} WMA diagnostics")
         appendLine("device ${probe.model}")
         appendLine("sdk ${probe.sdk}")
         appendLine("abi ${probe.abis}")

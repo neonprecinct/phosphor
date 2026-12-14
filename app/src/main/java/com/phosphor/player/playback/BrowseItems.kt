@@ -21,7 +21,7 @@ internal object BrowseItems {
             .setMediaId(AutoCatalog.ROOT)
             .setMediaMetadata(
                 MediaMetadata.Builder()
-                    .setTitle("Phosphor")
+                    .setTitle("Ampinator")
                     .setIsBrowsable(true)
                     .setIsPlayable(false)
                     .setMediaType(MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)

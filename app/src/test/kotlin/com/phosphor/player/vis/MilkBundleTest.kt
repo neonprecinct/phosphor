@@ -11,7 +11,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** The shipped preset set is the idle preset plus the original Phosphor presets. */
+/** The shipped preset set is the idle preset plus the original Ampinator presets. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33])
 class MilkBundleTest {
@@ -22,7 +22,7 @@ class MilkBundleTest {
         assertEquals(
             listOf(
                 "00-projectM idle.milk",
-                "34-Phosphor Tunnel.milk",
+                "34-Ampinator Tunnel.milk",
                 "35-Liquid Aurora.milk",
                 "36-Fractal Bloom.milk",
                 "37-Cosmic Oscilloscope.milk",

@@ -2,6 +2,8 @@
 
 package com.phosphor.skin
 
+import kotlin.math.pow
+
 /**
  * Small menu and playlist type needs a contrast floor. Colors that already clear it
  * are returned unchanged, so a skin like Ember keeps its exact ink.
@@ -60,7 +62,7 @@ object GlyphContrast {
     private fun luminance(color: Int): Double {
         fun linear(channel: Int): Double {
             val c = channel / 255.0
-            return if (c <= 0.04045) c / 12.92 else Math.pow((c + 0.055) / 1.055, 2.4)
+            return if (c <= 0.04045) c / 12.92 else ((c + 0.055) / 1.055).pow(2.4)
         }
         val r = linear((color shr 16) and 255)
         val g = linear((color shr 8) and 255)

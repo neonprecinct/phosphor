@@ -207,7 +207,7 @@ class LayoutTest {
 
     @Test
     fun previewsOfTwoSkinsInBothOrientations() {
-        val phosphor = skin("phosphor.wsz", "Phosphor")
+        val phosphor = skin("phosphor.wsz", "Ampinator")
         val ember = skin("ember.wsz", "Ember")
         val state = demoState()
         val dir = File("build/previews").apply { mkdirs() }
@@ -406,7 +406,7 @@ class LayoutTest {
             header.toInt(),
             row.toInt(),
             0,
-            "PHOSPHOR",
+            "AMPINATOR",
             lines,
             skin.playlist,
             images.sheet("text"),
@@ -423,18 +423,18 @@ class LayoutTest {
 
     @Test
     fun skinPickerScrollsTheBundledList() {
-        val phosphor = skin("phosphor.wsz", "Phosphor")
+        val phosphor = skin("phosphor.wsz", "Ampinator")
         val lines = listOf(
-            "Phosphor",
+            "Ampinator",
             "Ember",
             "Brass Bedside Receiver",
             "Candy Colored Pocket",
             "Cyberpunk Terminal",
-            "Phosphor Mine",
+            "Ampinator Mine",
             "Neon Bubblegum",
             "Kitchen Table Radio",
             "Modular Synth Rack",
-            "Phosphor Night Bus",
+            "Ampinator Night Bus",
             "Pocket Cassette Deck",
             "Shortwave",
             "Smoked Glass",
@@ -443,7 +443,7 @@ class LayoutTest {
             "XT 5160",
             "IMPORT WSZ",
             "KEEP THIS SKIN",
-            "USE PHOSPHOR",
+            "USE AMPINATOR",
             "DELETE THIS SKIN",
             "CLOSE",
         )
@@ -516,7 +516,7 @@ class LayoutTest {
             status = TransportStatus.PLAYING,
             positionMs = 2 * 60_000L + 43_000L,
             durationMs = 3 * 60_000L + 12_000L,
-            title = "PHOSPHOR - NIGHT SIGNAL",
+            title = "AMPINATOR - NIGHT SIGNAL",
             kbps = "320",
             khz = "44",
             channels = 2,
