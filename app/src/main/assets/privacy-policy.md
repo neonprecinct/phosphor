@@ -2,7 +2,7 @@
 
 **Last updated:** 7 November 2026
 **App:** Ampinator, Android package `com.phosphor.player`
-**Contact:** open an issue at https://github.com/neonprecinct/phosphor/issues
+**Contact:** ampinator@agentmail.to, or open an issue at https://github.com/neonprecinct/phosphor/issues
 **Published at:** https://neonprecinct.github.io/phosphor/privacy.html
 
 Ampinator is a music player. It plays audio files that are already on your device, draws skins, and draws a visualizer from the music it is playing.
@@ -45,4 +45,4 @@ If this policy changes, the updated date above will change, the in-app Privacy s
 
 ## Contact
 
-Questions about this policy: open an issue at https://github.com/neonprecinct/phosphor/issues.
+Questions about this policy go to ampinator@agentmail.to, or open an issue at https://github.com/neonprecinct/phosphor/issues.
