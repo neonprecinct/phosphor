@@ -129,13 +129,11 @@ internal class GlyphFace private constructor(
     }
 
     companion object {
-        private val cache = java.util.IdentityHashMap<DecodedImage, GlyphFace>()
+        // Identity of the sheet is the key. DecodedImage uses referential equality,
+        // so this is the same cache the old IdentityHashMap held, without a JVM type.
+        private val cache = HashMap<DecodedImage, GlyphFace>()
 
-        fun of(sheet: DecodedImage): GlyphFace {
-            synchronized(cache) {
-                return cache.getOrPut(sheet) { analyze(sheet) }
-            }
-        }
+        fun of(sheet: DecodedImage): GlyphFace = cache.getOrPut(sheet) { analyze(sheet) }
 
         private fun analyze(sheet: DecodedImage): GlyphFace {
             val count = sheet.width * sheet.height

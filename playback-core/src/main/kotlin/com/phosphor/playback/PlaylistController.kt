@@ -265,6 +265,18 @@ class PlaylistController(
         queueChanged()
     }
 
+    /** Move one row to a new index. The current track keeps playing. */
+    fun move(from: Int, to: Int) {
+        if (from !in tracks.indices || to !in tracks.indices || from == to) return
+        val currentId = current()?.id
+        val item = tracks.removeAt(from)
+        val dest = to.coerceIn(0, tracks.size)
+        tracks.add(dest, item)
+        currentIndex = if (currentId == null) -1 else tracks.indexOfFirst { it.id == currentId }
+        if (shuffle) rebuildShuffle(keepCurrent = currentIndex >= 0)
+        queueChanged()
+    }
+
     fun moveSelected(delta: Int) {
         if (delta == 0 || selected.isEmpty()) return
         val currentId = current()?.id

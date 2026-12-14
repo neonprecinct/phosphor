@@ -51,11 +51,16 @@ object SkinLoader {
                 sheets[sheet] = decoded
             }
         }
-        val playlist = SkinConfigurationParser.playlist(archive.find("pledit.txt")?.toString(Charsets.ISO_8859_1))
-        val vis = SkinConfigurationParser.visColors(archive.find("viscolor.txt")?.toString(Charsets.ISO_8859_1))
-        val regions = SkinConfigurationParser.regions(archive.find("region.txt")?.toString(Charsets.ISO_8859_1))
+        val playlist = SkinConfigurationParser.playlist(archive.find("pledit.txt")?.latin1())
+        val vis = SkinConfigurationParser.visColors(archive.find("viscolor.txt")?.latin1())
+        val regions = SkinConfigurationParser.regions(archive.find("region.txt")?.latin1())
         return LoadedSkin(name, sheets, playlist, vis, regions, notes)
     }
+}
+
+/** ISO-8859-1, which is what classic skin text files use. Same mapping on every target. */
+private fun ByteArray.latin1(): String = buildString(size) {
+    for (byte in this@latin1) append((byte.toInt() and 0xFF).toChar())
 }
 
 /** Resolves a sheet from the active skin, then the default skin. */
